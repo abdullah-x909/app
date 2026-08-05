@@ -1,0 +1,58 @@
+========================================================================
+CHECK RESULT BD - ANDROID APPLICATION PUBLISHING MANUAL & STATE LOG
+========================================================================
+
+1. CURRENT CODEBASE STATE
+-------------------------
+* Rebuilt from: Next.js 15 Web App
+* Language: 100% Kotlin (No capacitor, no wrapper frameworks)
+* UI Toolkit: Jetpack Compose (Material 3)
+* Main Screen Flow:
+  - SplashScreen.kt (Checks for premium or last skip > 24 hours in SharedPreferences)
+  - HomeScreen.kt (Loads dynamic marquee news from sheet CSV)
+  - ResultsScreen.kt (Loads Direct Govt search form + Board portal directories)
+  - WebViewScreen.kt (Uses native bridge "AndroidBridge" to run script scraping inside webview, triggers Confetti on success)
+  - CalculatorScreen.kt (Offline GPA calculator supporting SSC, HSC, Dakhil, Alim, Vocational streams)
+  - FakeResultScreen.kt (Official template preview table, native printing, and high-fidelity Canvas-to-PNG sharing)
+  - SupportScreen.kt (Handles bKash/Nagad donation cards, device UUID bindings, and remote verifying API)
+* Obfuscation Guard: proguard-rules.pro is configured to prevent R8 from stripping WebAppInterface classes during release builds.
+
+2. PRE-PUBLICATION CUSTOMIZATION CHECKLIST
+------------------------------------------
+Before compiling the production bundle:
+[ ] Update Package Name: The current package name is "com.checkresultbd.app". If you want to customize it (e.g., "com.yourname.checkresultbd"), update:
+    - namespace and applicationId in `app/build.gradle.kts`
+    - Package folder hierarchy in `app/src/main/java/`
+    - Package reference at the top of all Kotlin files.
+[ ] Privacy Policy: Google Play Console requires a Privacy Policy URL. Set up a simple privacy page (e.g., on GitHub Pages or Google Sites) and link it in the Play Console questionnaires.
+[ ] Launcher Icon: Currently, the app uses `gov.png` as its launcher icon (`android:icon="@drawable/gov"` in AndroidManifest.xml). If you want to use a custom app icon, replace `gov.png` or revert back to mipmaps.
+
+3. HOW TO GENERATE THE PRODUCTION BUILD (.AAB)
+----------------------------------------------
+To build the distribution file for Google Play Console:
+1. Open the project `/home/debian/Downloads/android-project` in Android Studio.
+2. Go to "Build" -> "Generate Signed Bundle / APK...".
+3. Select "Android App Bundle (AAB)" and click "Next".
+4. Click "Create new..." to create a keystore file (.jks). This file is used to sign your app.
+   *IMPORTANT: Save this keystore file and password securely. If lost, you cannot update your app on the Play Store.*
+5. Fill in the key details and passwords. Click "Next".
+6. Select Build Type: "release", and click "Create".
+7. Android Studio will generate the signed AAB file at `app/release/app-release.aab`.
+
+4. GOOGLE PLAY CONSOLE UPLOAD STEPS
+-----------------------------------
+Once your Developer Account is ready:
+1. Log in to your Play Console account.
+2. Click "Create app" -> Fill in name "Check Result BD", Default Language, App (not game), Free.
+3. Complete the "Initial Setup" tasks:
+   - Set privacy policy URL.
+   - Answer the Content Rating questionnaire (educational utility).
+   - Set target audience (suggested: 13+ or standard student age ranges).
+4. Set up Store Listing:
+   - App Icon: 512x512 px PNG.
+   - Feature Graphic: 1024x500 px PNG.
+   - Screenshots: Take screenshots of home, calculator, results, and fake results screens and upload them.
+5. Go to "Production" -> "Create new release".
+6. Upload the signed `app-release.aab` file from `app/release/`.
+7. Review and rollout the release to production!
+========================================================================
